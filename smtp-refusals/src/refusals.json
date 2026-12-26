@@ -1,0 +1,2062 @@
+{
+  "kinds": {
+    "address": {
+      "name": {
+        "en": "The address does not exist",
+        "sv": "Adressen finns inte"
+      },
+      "fix": {
+        "en": "Check that the address is spelt correctly. If it is, stop sending to it.",
+        "sv": "Kontrollera att adressen är rätt skriven. Stämmer den, sluta skicka till den."
+      }
+    },
+    "mailbox": {
+      "name": {
+        "en": "The mailbox is not taking email for now",
+        "sv": "Brevlådan tar inte emot just nu"
+      },
+      "fix": {
+        "en": "Wait before you send to the address again. If you send it many emails, send fewer.",
+        "sv": "Vänta innan du skickar till adressen igen. Skickar du många mejl dit, skicka färre."
+      }
+    },
+    "authentication": {
+      "name": {
+        "en": "SPF, DKIM and DMARC",
+        "sv": "SPF, DKIM och DMARC"
+      },
+      "fix": {
+        "en": "Correct the domain's records for SPF, DKIM and DMARC in DNS. Then send the email again.",
+        "sv": "Rätta domänens poster för SPF, DKIM och DMARC i DNS. Skicka sedan mejlet igen."
+      }
+    },
+    "reputation": {
+      "name": {
+        "en": "The sender's reputation",
+        "sv": "Avsändarens rykte"
+      },
+      "fix": {
+        "en": "Send fewer emails until the failures fall. Then increase slowly.",
+        "sv": "Skicka färre mejl tills felen minskar. Öka sedan sakta."
+      }
+    },
+    "server": {
+      "name": {
+        "en": "The sending server",
+        "sv": "Servern som skickar"
+      },
+      "fix": {
+        "en": "Correct the fault on the sending server, or contact the person who runs it.",
+        "sv": "Rätta felet på servern som skickar, eller kontakta den som sköter servern."
+      }
+    },
+    "message": {
+      "name": {
+        "en": "The email's form and content",
+        "sv": "Mejlets form och innehåll"
+      },
+      "fix": {
+        "en": "Change what the reply points to, and send the email again.",
+        "sv": "Ändra det som svaret pekar på, och skicka mejlet igen."
+      }
+    },
+    "policy": {
+      "name": {
+        "en": "The recipient's settings",
+        "sv": "Mottagarens inställningar"
+      },
+      "fix": {
+        "en": "Contact the recipient in another way. Only the administrator there can change this.",
+        "sv": "Kontakta mottagaren på ett annat sätt. Bara administratören där kan ändra det här."
+      }
+    },
+    "temporary": {
+      "name": {
+        "en": "Temporary failures at the recipient",
+        "sv": "Tillfälliga fel hos mottagaren"
+      },
+      "fix": {
+        "en": "Wait. The sending server tries again by itself.",
+        "sv": "Vänta. Servern som skickar försöker igen av sig själv."
+      }
+    }
+  },
+  "sources": {
+    "gmail": {
+      "title": "Gmail SMTP errors and codes",
+      "publisher": "Google",
+      "url": "https://knowledge.workspace.google.com/admin/support/troubleshooting/gmail-smtp-errors-and-codes?hl=en",
+      "licence": "CC-BY-4.0",
+      "checked": "2026-12-25"
+    },
+    "microsoft-365": {
+      "title": "Email nondelivery reports and SMTP errors in Exchange Online",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/troubleshoot/exchange/email-delivery/ndr/non-delivery-reports-in-exchange-online",
+      "licence": "CC-BY-4.0",
+      "checked": "2026-12-25"
+    },
+    "outlook-com": {
+      "title": "Troubleshooting",
+      "publisher": "Microsoft",
+      "url": "https://substrate.office.com/ip-domain-management-snds/Postmaster/Troubleshooting",
+      "licence": null,
+      "checked": "2026-12-25"
+    },
+    "yahoo": {
+      "title": "SMTP Error Codes",
+      "publisher": "Yahoo",
+      "url": "https://senders.yahooinc.com/smtp-error-codes/",
+      "licence": null,
+      "checked": "2026-12-25"
+    }
+  },
+  "refusals": [
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.1.1",
+      "reply": "Bad destination mailbox address",
+      "kind": "address",
+      "meaning": {
+        "en": "The address does not exist at the recipient.",
+        "sv": "Adressen finns inte hos mottagaren."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.1.10",
+      "reply": "Recipient not found",
+      "kind": "address",
+      "meaning": {
+        "en": "The recipient's server cannot find the address.",
+        "sv": "Mottagarens server hittar inte adressen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.4.1",
+      "reply": "Recipient address rejected: Access denied",
+      "kind": "address",
+      "meaning": {
+        "en": "The address does not exist.",
+        "sv": "Adressen finns inte."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.504",
+      "reply": "[…]: Recipient address rejected: Access denied",
+      "kind": "address",
+      "meaning": {
+        "en": "The address is not valid.",
+        "sv": "Adressen är inte giltig."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.505",
+      "reply": "Access denied, banned recipient",
+      "kind": "address",
+      "meaning": {
+        "en": "The recipient is not valid.",
+        "sv": "Mottagaren är inte giltig."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "enhancedCode": "5.5.0",
+      "reply": "Requested action not taken: mailbox unavailable",
+      "kind": "address",
+      "meaning": {
+        "en": "The address at hotmail.com or outlook.com does not exist.",
+        "sv": "Adressen på hotmail.com eller outlook.com finns inte."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.1.1",
+      "reply": "The email account that you tried to reach does not exist.",
+      "kind": "address",
+      "meaning": {
+        "en": "The account does not exist.",
+        "sv": "Kontot finns inte."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "553",
+      "enhancedCode": "5.1.2",
+      "reply": "We weren't able to find the recipient domain.",
+      "kind": "address",
+      "meaning": {
+        "en": "Gmail cannot find the recipient's domain.",
+        "sv": "Gmail hittar inte mottagarens domän."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "553",
+      "enhancedCode": "5.1.3",
+      "reply": "The recipient address … is not a valid RFC 5321 address.",
+      "kind": "address",
+      "meaning": {
+        "en": "The address is not written as a valid email address.",
+        "sv": "Adressen är inte skriven som en giltig e-postadress."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.2.1",
+      "reply": "The email account that you tried to reach is inactive.",
+      "kind": "address",
+      "meaning": {
+        "en": "The account is no longer in use.",
+        "sv": "Kontot används inte längre."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.2.2",
+      "reply": "The recipient's inbox is out of storage space and inactive.",
+      "kind": "address",
+      "meaning": {
+        "en": "The mailbox is full, and the account is not in use.",
+        "sv": "Brevlådan är full, och kontot används inte."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Yahoo",
+      "code": "554",
+      "reply": "delivery error: dd This user doesn't have a yahoo.com account (…)",
+      "kind": "address",
+      "meaning": {
+        "en": "The account does not exist at Yahoo.",
+        "sv": "Kontot finns inte hos Yahoo."
+      },
+      "fix": {
+        "en": "Do not try again, and remove the address from your list.",
+        "sv": "Försök inte igen, och ta bort adressen från din lista."
+      },
+      "source": "yahoo"
+    },
+    {
+      "provider": "Microsoft 365",
+      "code": "432",
+      "enhancedCode": "4.3.2",
+      "reply": "STOREDRV.Deliver; recipient thread limit exceeded",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "The mailbox is receiving too many emails too quickly, and takes fewer for a while.",
+        "sv": "Brevlådan får för många mejl för snabbt och tar tillfälligt emot färre."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.2.121",
+      "reply": "Recipient's per hour message receive limit from specific sender exceeded",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "You have sent the recipient more emails in an hour than Microsoft allows.",
+        "sv": "Du har skickat fler mejl i timmen till mottagaren än Microsoft tillåter."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.2.122",
+      "reply": "Recipient's per hour message receive limit exceeded",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "The recipient has received more emails in an hour, from all senders, than Microsoft allows.",
+        "sv": "Mottagaren har fått fler mejl i timmen, från alla avsändare, än Microsoft tillåter."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Gmail",
+      "code": "450",
+      "enhancedCode": "4.2.1",
+      "reply": "The user you are trying to contact is receiving email too quickly.",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "The recipient is receiving email too quickly.",
+        "sv": "Mottagaren får mejl för snabbt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "450",
+      "enhancedCode": "4.2.1",
+      "reply": "The user you are trying to contact is receiving email at a rate that prevents additional messages from being delivered.",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "The recipient is receiving so much email that no more gets through for now.",
+        "sv": "Mottagaren får så många mejl att fler inte kommer fram just nu."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.2.1",
+      "reply": "The user you are trying to contact is receiving email at a rate that prevents additional messages from being delivered.",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "The recipient is receiving so much email that no more gets through. Gmail gives this as a permanent failure.",
+        "sv": "Mottagaren får så många mejl att fler inte kommer fram. Gmail ger det som ett permanent fel."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "452",
+      "enhancedCode": "4.2.2",
+      "reply": "The recipient's inbox is out of storage space.",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "The recipient's mailbox is full.",
+        "sv": "Mottagarens brevlåda är full."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This email has been rate limited.",
+      "kind": "mailbox",
+      "meaning": {
+        "en": "Gmail limits the email. The reply refers to Gmail's limits on how much email an account may send and receive.",
+        "sv": "Gmail begränsar mejlet. Svaret hänvisar till Gmails gränser för hur mycket e-post ett konto får skicka och ta emot."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "4.7.26",
+      "reply": "Access denied, a message sent over IPv6 […] must pass either SPF or DKIM validation, this message is not signed",
+      "kind": "authentication",
+      "meaning": {
+        "en": "An email over IPv6 must pass SPF or DKIM. This email was not signed.",
+        "sv": "Ett mejl över IPv6 måste godkännas av SPF eller DKIM. Det här mejlet var inte signerat."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.23",
+      "reply": "The message was rejected because of Sender Policy Framework violation",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email did not pass SPF.",
+        "sv": "Mejlet godkändes inte av SPF."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.509",
+      "reply": "Access denied, sending domain […] does not pass DMARC verification and has a DMARC policy of reject.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain in From does not pass DMARC, and the domain's policy is reject.",
+        "sv": "Domänen i From godkänns inte av DMARC, och domänens policy är reject."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "enhancedCode": "5.7.515",
+      "kind": "authentication",
+      "meaning": {
+        "en": "A domain that sends more than 5,000 emails a day to Outlook.com needs SPF, DKIM and DMARC.",
+        "sv": "En domän som skickar mer än 5 000 mejl om dagen till Outlook.com behöver SPF, DKIM och DMARC."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "reply": "command rejected due to Sender ID validation failure",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain's SPF record allows no server to send, as with `v=spf1 -all`.",
+        "sv": "Domänens SPF-post tillåter ingen server att skicka, som med `v=spf1 -all`."
+      },
+      "fix": {
+        "en": "Add the sending server to the domain's SPF record.",
+        "sv": "Lägg till servern som skickar i domänens SPF-post."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.7.24",
+      "reply": "The SPF record of the sending domain has one or more suspicious entries.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain's SPF record has suspicious entries. Gmail temporarily limits email from the IP address.",
+        "sv": "Domänens SPF-post har misstänkta delar. Gmail begränsar tillfälligt mejlen från IP-adressen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.24",
+      "reply": "The SPF record of the sending domain has one or more suspicious entries.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain's SPF record has suspicious entries. The email is refused.",
+        "sv": "Domänens SPF-post har misstänkta delar. Mejlet avvisas."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.26",
+      "reply": "This email has been rate limited because it is unauthenticated.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email passed neither SPF nor DKIM. Gmail limits the emails.",
+        "sv": "Mejlet godkändes varken av SPF eller DKIM. Gmail begränsar mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.7.26",
+      "reply": "Unauthenticated email from … is not accepted due to domain's DMARC policy, but temporary DNS failures prevent authentication.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain's DMARC policy requires authentication, but a temporary DNS failure prevents the check.",
+        "sv": "Domänens DMARC-policy kräver autentisering, men ett tillfälligt fel i DNS hindrar kontrollen."
+      },
+      "fix": {
+        "en": "Check that the domain's DNS servers reply.",
+        "sv": "Kontrollera att domänens DNS-servrar svarar."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.26",
+      "reply": "This email has been blocked because the sender is unauthenticated.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email passed neither SPF nor DKIM, and is blocked.",
+        "sv": "Mejlet godkändes varken av SPF eller DKIM och blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.26",
+      "reply": "The (E)MAIL FROM domain […] has an SPF record with a hard fail policy (-all) but it fails to pass SPF checks with the ip: […].",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain in the envelope's sender address has an SPF record with `-all`, and the IP address is not in it.",
+        "sv": "Domänen i kuvertets avsändaradress har en SPF-post med `-all`, och IP-adressen finns inte med i den."
+      },
+      "fix": {
+        "en": "Add the IP address to the domain's SPF record.",
+        "sv": "Lägg till IP-adressen i domänens SPF-post."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.26",
+      "reply": "Unauthenticated email from … is not accepted due to domain's DMARC policy.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email does not pass DMARC, and the domain's policy says to refuse it.",
+        "sv": "Mejlet godkänns inte av DMARC, och domänens policy säger att det ska avvisas."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.27",
+      "reply": "Your email has been rate limited because SPF authentication didn't pass for this message.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email did not pass SPF, which Gmail requires of bulk senders. Gmail limits the emails.",
+        "sv": "Mejlet godkändes inte av SPF, som Gmail kräver av den som gör massutskick. Gmail begränsar mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.27",
+      "reply": "This message was blocked because it didn't pass SPF authentication.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email did not pass SPF, and is blocked.",
+        "sv": "Mejlet godkändes inte av SPF och blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.30",
+      "reply": "Your email has been rate limited because DKIM authentication didn't pass for this message.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email did not pass DKIM, which Gmail requires of bulk senders. Gmail limits the emails.",
+        "sv": "Mejlet godkändes inte av DKIM, som Gmail kräver av den som gör massutskick. Gmail begränsar mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.30",
+      "reply": "This message was blocked because it didn't pass DKIM authentication.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The email did not pass DKIM, and is blocked.",
+        "sv": "Mejlet godkändes inte av DKIM och blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.40",
+      "reply": "Your email has been rate limited because the sending domain doesn't have a DMARC record, or the DMARC record doesn't specify a DMARC policy.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain has no DMARC record, or the record sets no policy. Gmail limits the emails.",
+        "sv": "Domänen saknar en DMARC-post, eller så anger posten ingen policy. Gmail begränsar mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.40",
+      "reply": "Your message was blocked because the sending domain doesn't have a DMARC record or the DMARC record doesn't specify a DMARC policy.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain has no DMARC record, or the record sets no policy. The email is blocked.",
+        "sv": "Domänen saknar en DMARC-post, eller så anger posten ingen policy. Mejlet blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.32",
+      "reply": "Your email has been rate limited because the From: header (RFC5322) in this message isn't aligned with either the authenticated SPF or DKIM organizational domain.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain in From does not match the domain that SPF or DKIM passed. Gmail limits the emails.",
+        "sv": "Domänen i From stämmer inte med domänen som SPF eller DKIM godkände. Gmail begränsar mejlen."
+      },
+      "fix": {
+        "en": "Use the same domain in From as in SPF or DKIM.",
+        "sv": "Använd samma domän i From som i SPF eller DKIM."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "5.7.32",
+      "reply": "Your email was blocked because the From: header (RFC5322) in this message isn't aligned with either the authenticated SPF or DKIM organizational domain.",
+      "kind": "authentication",
+      "meaning": {
+        "en": "The domain in From does not match the domain that SPF or DKIM passed. The email is blocked.",
+        "sv": "Domänen i From stämmer inte med domänen som SPF eller DKIM godkände. Mejlet blockeras."
+      },
+      "fix": {
+        "en": "Use the same domain in From as in SPF or DKIM.",
+        "sv": "Använd samma domän i From som i SPF eller DKIM."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "4.7.500-699",
+      "reply": "Access denied, please try again later",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Microsoft has detected suspicious activity, and temporarily limits the emails while it looks into it.",
+        "sv": "Microsoft har upptäckt misstänkt aktivitet och begränsar tillfälligt mejlen medan Microsoft granskar den."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "4.7.850-899",
+      "reply": "Access denied, please try again later",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Microsoft has detected suspicious activity from the IP address, and temporarily limits it.",
+        "sv": "Microsoft har upptäckt misstänkt aktivitet från IP-adressen och begränsar den tillfälligt."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.507",
+      "reply": "Access denied, rejected by recipient",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The recipient's organisation has blocked the IP address.",
+        "sv": "Mottagarens organisation har blockerat IP-adressen."
+      },
+      "fix": {
+        "en": "Contact the recipient.",
+        "sv": "Kontakta mottagaren."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.508",
+      "reply": "Access denied, […] has exceeded permitted limits within … range",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IPv6 addresses in the sender's network have sent too many emails in too short a time.",
+        "sv": "IPv6-adresserna i avsändarens nät har skickat för många mejl på för kort tid."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.511",
+      "reply": "Access denied, banned sender",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address is blocked.",
+        "sv": "IP-adressen är blockerad."
+      },
+      "fix": {
+        "en": "Email `delist@microsoft.com` with the whole reply and the IP address.",
+        "sv": "Mejla `delist@microsoft.com` med hela svaret och IP-adressen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.513",
+      "reply": "Service unavailable, Client host […] blocked by … using Customer Block list (AS16012607)",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The recipient's domain has put the IP address on its own block list.",
+        "sv": "Mottagarens domän har lagt IP-adressen på sin egen blocklista."
+      },
+      "fix": {
+        "en": "Contact the recipient.",
+        "sv": "Kontakta mottagaren."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.606-649",
+      "reply": "Access denied, banned sending IP […]",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address is blocked.",
+        "sv": "IP-adressen är blockerad."
+      },
+      "fix": {
+        "en": "Ask Microsoft to lift the block at `sender.office.com`.",
+        "sv": "Be Microsoft häva blockeringen på `sender.office.com`."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.800",
+      "reply": "Access denied, banned sender",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The domain in EHLO, in the envelope's sender or in From is blocked, because Microsoft has detected spam from it.",
+        "sv": "Domänen i EHLO, i kuvertets avsändare eller i From är blockerad, eftersom Microsoft har upptäckt skräppost från den."
+      },
+      "fix": {
+        "en": "Contact Microsoft's support.",
+        "sv": "Kontakta Microsofts support."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "421",
+      "marker": "RP-001",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address has sent more email than Outlook.com allows. The limit depends on the reputation of the IP address or domain.",
+        "sv": "IP-adressen har skickat fler mejl än Outlook.com tillåter. Gränsen beror på IP-adressens eller domänens rykte."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "421",
+      "marker": "RP-002",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address has sent more email over the connection than Outlook.com allows. The limit depends on reputation.",
+        "sv": "IP-adressen har skickat fler mejl över anslutningen än Outlook.com tillåter. Gränsen beror på ryktet."
+      },
+      "fix": {
+        "en": "Send fewer emails over each connection.",
+        "sv": "Skicka färre mejl över varje anslutning."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "421",
+      "marker": "RP-003",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address has opened more connections than Outlook.com allows. The limit depends on reputation.",
+        "sv": "IP-adressen har öppnat fler anslutningar än Outlook.com tillåter. Gränsen beror på ryktet."
+      },
+      "fix": {
+        "en": "Open fewer connections at the same time.",
+        "sv": "Öppna färre anslutningar samtidigt."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "SC-001",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The email looks like spam, or the IP address or domain has a poor reputation.",
+        "sv": "Mejlet liknar skräppost, eller så har IP-adressen eller domänen dåligt rykte."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "SC-002",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address has behaved as if it were searching for valid addresses.",
+        "sv": "IP-adressen har betett sig som om den letade efter giltiga adresser."
+      },
+      "fix": {
+        "en": "Stop testing whether addresses exist. Make sure that nobody else sends from your server.",
+        "sv": "Sluta testa om adresser finns. Se till att ingen annan skickar från din server."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "SC-003",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address appears to be an open relay or proxy, which anyone can send through.",
+        "sv": "IP-adressen ser ut att vara ett öppet relä eller en öppen proxy, som vem som helst kan skicka genom."
+      },
+      "fix": {
+        "en": "Make sure that only you can send through the server.",
+        "sv": "Se till att bara du kan skicka genom servern."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "SC-004",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Users have complained about email from the IP address, which is therefore blocked.",
+        "sv": "Användare har klagat på mejl från IP-adressen, som därför är blockerad."
+      },
+      "fix": {
+        "en": "Join Outlook.com's JMRP programme, and remove the recipients who complain.",
+        "sv": "Gå med i Outlook.coms program JMRP, och ta bort mottagarna som klagar."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "DY-001",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address is dynamic, and Outlook.com generally does not accept email from such addresses.",
+        "sv": "IP-adressen är dynamisk, och Outlook.com tar i regel inte emot mejl från sådana adresser."
+      },
+      "fix": {
+        "en": "Send through your provider's SMTP relay instead.",
+        "sv": "Skicka genom din leverantörs SMTP-relä i stället."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "DY-002",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The sending server or computer has probably been taken over or infected by a virus.",
+        "sv": "Servern eller datorn som skickar är troligen kapad eller smittad av virus."
+      },
+      "fix": {
+        "en": "Clean the server or the computer, and change its passwords.",
+        "sv": "Rensa servern eller datorn, och byt lösenorden där."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "OU-001",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Outlook.com refuses the email because of a block at Spamhaus.",
+        "sv": "Outlook.com avvisar mejlet på grund av en blockering hos Spamhaus."
+      },
+      "fix": {
+        "en": "Ask Spamhaus to lift it.",
+        "sv": "Be Spamhaus häva den."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Outlook.com",
+      "code": "550",
+      "marker": "OU-002",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The email looks like spam, or the IP address or domain has a poor reputation.",
+        "sv": "Mejlet liknar skräppost, eller så har IP-adressen eller domänen dåligt rykte."
+      },
+      "source": "outlook-com"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "This message is suspicious due to the very low reputation of the sending IP address.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address has a very low reputation at Gmail. Gmail temporarily limits email from it.",
+        "sv": "IP-adressen har mycket dåligt rykte hos Gmail. Gmail begränsar tillfälligt mejlen från den."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "This message is suspicious due to the very low reputation of the sending domain.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The domain has a very low reputation at Gmail. The email is blocked.",
+        "sv": "Domänen har mycket dåligt rykte hos Gmail. Mejlet blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is likely suspicious due to the very low reputation of the sending IP address.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The IP address has a very low reputation at Gmail. The email is blocked.",
+        "sv": "IP-adressen har mycket dåligt rykte hos Gmail. Mejlet blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is likely suspicious due to the very low reputation of the sending domain.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The domain has a very low reputation at Gmail. The email is blocked.",
+        "sv": "Domänen har mycket dåligt rykte hos Gmail. Mejlet blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual rate of email.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Email is arriving at an unusual rate. Gmail temporarily limits it.",
+        "sv": "Mejlen kommer i ovanligt hög takt. Gmail begränsar dem tillfälligt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual rate of email originating from your IP address …",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Email from the IP address is arriving at an unusual rate. Gmail temporarily limits it.",
+        "sv": "Mejlen från IP-adressen kommer i ovanligt hög takt. Gmail begränsar dem tillfälligt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual rate of unsolicited email originating from your IP Netblock …",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Unwanted email from the IP address's network is arriving at an unusual rate. Gmail temporarily limits it.",
+        "sv": "Oönskade mejl från IP-adressens nät kommer i ovanligt hög takt. Gmail begränsar dem tillfälligt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual rate of unsolicited email originating from your DKIM domain …",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Unwanted email signed with the DKIM domain is arriving at an unusual rate. Gmail temporarily limits it.",
+        "sv": "Oönskade mejl som är signerade med domänen i DKIM kommer i ovanligt hög takt. Gmail begränsar dem tillfälligt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual rate of unsolicited email originating from your SPF domain …",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Unwanted email from the SPF domain is arriving at an unusual rate. Gmail temporarily limits it.",
+        "sv": "Oönskade mejl från domänen i SPF kommer i ovanligt hög takt. Gmail begränsar dem tillfälligt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual rate of unsolicited email containing one of your URL domains.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Unwanted email that links to one of your domains is arriving at an unusual rate. Gmail temporarily limits email with the link.",
+        "sv": "Oönskade mejl som länkar till en av dina domäner kommer i ovanligt hög takt. Gmail begränsar tillfälligt mejl med länken."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected an unusual amount of unsolicited email originating from your IP address.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "An unusual amount of unwanted email comes from the IP address. Gmail temporarily blocks email from it.",
+        "sv": "Ovanligt många oönskade mejl kommer från IP-adressen. Gmail blockerar tillfälligt mejlen från den."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.28",
+      "reply": "Gmail has detected this sender exceeded the quota for sending messages that have the same Message-ID:.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "The sender has sent too many emails with the same Message-ID. Gmail refuses the email for now.",
+        "sv": "Avsändaren har skickat för många mejl med samma Message-ID. Gmail avvisar mejlet tillfälligt."
+      },
+      "fix": {
+        "en": "Give each email a Message-ID of its own.",
+        "sv": "Ge varje mejl ett eget Message-ID."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.28",
+      "reply": "There is an unusual rate of unsolicited email originating from your IP address.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Unwanted email from the IP address is arriving at an unusual rate. The email is blocked.",
+        "sv": "Oönskade mejl från IP-adressen kommer i ovanligt hög takt. Mejlen blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "The IP you're using to send email is not authorized to send email directly to our servers.",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Gmail does not accept email directly from the IP address.",
+        "sv": "Gmail tar inte emot mejl direkt från IP-adressen."
+      },
+      "fix": {
+        "en": "Send through your provider's SMTP relay instead.",
+        "sv": "Skicka genom din leverantörs SMTP-relä i stället."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Yahoo",
+      "marker": "TS*",
+      "kind": "reputation",
+      "meaning": {
+        "en": "Yahoo defers the email for a while. The reason may be complaints from users, that the email looks like spam, a poor reputation for the IP address or its network, or unusual traffic from the server.",
+        "sv": "Yahoo skjuter upp mejlet en tid. Orsaken kan vara klagomål från användare, att mejlet liknar skräppost, dåligt rykte för IP-adressen eller dess nät, eller ovanlig trafik från servern."
+      },
+      "source": "yahoo"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.25",
+      "reply": "Access denied, the sending IPv6 address […] must have a reverse DNS record",
+      "kind": "server",
+      "meaning": {
+        "en": "An IPv6 address that sends must have a PTR record.",
+        "sv": "En IPv6-adress som skickar måste ha en PTR-post."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.510",
+      "reply": "Access denied, […] does not accept email over IPv6",
+      "kind": "server",
+      "meaning": {
+        "en": "The recipient does not accept email over IPv6.",
+        "sv": "Mottagaren tar inte emot e-post över IPv6."
+      },
+      "fix": {
+        "en": "Send over IPv4 instead.",
+        "sv": "Skicka över IPv4 i stället."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.506",
+      "reply": "Access Denied, Bad HELO",
+      "kind": "server",
+      "meaning": {
+        "en": "The server introduces itself in HELO with the name of the server it connects to, not its own. Microsoft sees that as typical of programs that send spam.",
+        "sv": "Servern presenterar sig i HELO med namnet på servern som den ansluter till, inte med sitt eget. Microsoft ser det som typiskt för program som skickar skräppost."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "4.5.3",
+      "reply": "Too many recipients",
+      "kind": "server",
+      "meaning": {
+        "en": "The email has more than 200 recipients at the same domain in its envelope.",
+        "sv": "Mejlet har fler än 200 mottagare på samma domän i kuvertet."
+      },
+      "fix": {
+        "en": "The server must split them up and send again.",
+        "sv": "Servern ska dela upp dem och skicka igen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "The IP address sending this message does not have a PTR record, or the corresponding forward DNS entry does not point to the sending IP.",
+      "kind": "server",
+      "meaning": {
+        "en": "The IP address has no PTR record, or the name in it does not point back to the address. Gmail temporarily limits the emails.",
+        "sv": "IP-adressen saknar PTR-post, eller så pekar namnet i den inte tillbaka på adressen. Gmail begränsar tillfälligt mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.7.23",
+      "reply": "… The sending IP address for this message doesn't have a PTR record, or the PTR record's forward DNS entry doesn't match the sending IP address.",
+      "kind": "server",
+      "meaning": {
+        "en": "The IP address has no PTR record, or the name in it does not point back to the address. Gmail temporarily limits the emails.",
+        "sv": "IP-adressen saknar PTR-post, eller så pekar namnet i den inte tillbaka på adressen. Gmail begränsar tillfälligt mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.25",
+      "reply": "This message was blocked because the sending IP address doesn't have a PTR record, or the forwarding DNS entry doesn't reference the sending IP address.",
+      "kind": "server",
+      "meaning": {
+        "en": "The IP address has no PTR record, or the name in it does not point back to the address. The email is blocked.",
+        "sv": "IP-adressen saknar PTR-post, eller så pekar namnet i den inte tillbaka på adressen. Mejlet blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message does not meet IPv6 sending guidelines regarding PTR records and authentication.",
+      "kind": "server",
+      "meaning": {
+        "en": "The email came over IPv6 without the PTR record and the authentication that Gmail requires.",
+        "sv": "Mejlet kom över IPv6 utan den PTR-post och den autentisering som Gmail kräver."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "TLS required for RCPT domain, closing connection.",
+      "kind": "server",
+      "meaning": {
+        "en": "The recipient's domain requires the email to be sent encrypted with TLS.",
+        "sv": "Mottagarens domän kräver att mejlet skickas krypterat med TLS."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.29",
+      "reply": "Your email has been rate limited because you're not using a TLS connection.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server sends without TLS, which Gmail requires of bulk senders. Gmail limits the emails.",
+        "sv": "Servern skickar utan TLS, som Gmail kräver av den som gör massutskick. Gmail begränsar mejlen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.29",
+      "reply": "This message was blocked because it wasn't sent over a TLS connection.",
+      "kind": "server",
+      "meaning": {
+        "en": "The email was sent without TLS, and is blocked.",
+        "sv": "Mejlet skickades utan TLS och blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "501",
+      "enhancedCode": "5.5.4",
+      "reply": "HELO/EHLO argument … invalid closing connection.",
+      "kind": "server",
+      "meaning": {
+        "en": "The name that the server gives in HELO or EHLO is invalid.",
+        "sv": "Namnet som servern anger i HELO eller EHLO är ogiltigt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "501",
+      "enhancedCode": "5.5.4",
+      "reply": "Empty HELO/EHLO argument not allowed, closing connection.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server gives no name in HELO or EHLO.",
+        "sv": "Servern anger inget namn i HELO eller EHLO."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "553",
+      "enhancedCode": "5.1.7",
+      "reply": "The sender address … is not a valid RFC 5321 address.",
+      "kind": "server",
+      "meaning": {
+        "en": "The sender's address in the envelope is not a valid address.",
+        "sv": "Avsändaradressen i kuvertet är inte en giltig adress."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.3.0",
+      "reply": "Multiple destination domains per transaction is unsupported. Please try again.",
+      "kind": "server",
+      "meaning": {
+        "en": "Gmail does not accept recipients at several domains in one transfer.",
+        "sv": "Gmail tar inte emot mottagare på flera domäner i samma överföring."
+      },
+      "fix": {
+        "en": "Send to each domain in a transfer of its own.",
+        "sv": "Skicka till varje domän i en egen överföring."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "452",
+      "enhancedCode": "4.5.3",
+      "reply": "Your message has too many recipients.",
+      "kind": "server",
+      "meaning": {
+        "en": "The email has too many recipients.",
+        "sv": "Mejlet har för många mottagare."
+      },
+      "fix": {
+        "en": "Send to fewer recipients at a time.",
+        "sv": "Skicka till färre mottagare åt gången."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "452",
+      "enhancedCode": "4.5.3",
+      "reply": "Domain policy size per transaction exceeded, please try this recipient in a separate transaction.",
+      "kind": "server",
+      "meaning": {
+        "en": "The transfer has more recipients than the domain's rules allow.",
+        "sv": "Överföringen har fler mottagare än domänens regler tillåter."
+      },
+      "fix": {
+        "en": "Send to the recipient in a transfer of its own.",
+        "sv": "Skicka till mottagaren i en egen överföring."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.5.3",
+      "reply": "Too many recipients for this sender.",
+      "kind": "server",
+      "meaning": {
+        "en": "The sender has given too many recipients.",
+        "sv": "Avsändaren har angett för många mottagare."
+      },
+      "fix": {
+        "en": "Send to fewer recipients at a time.",
+        "sv": "Skicka till färre mottagare åt gången."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.5.0",
+      "reply": "SMTP protocol violation.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server breaks the rules of SMTP.",
+        "sv": "Servern bryter mot reglerna i SMTP."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "503",
+      "enhancedCode": "5.5.1",
+      "reply": "Bad sequence of commands.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server sends its commands in the wrong order.",
+        "sv": "Servern skickar kommandona i fel ordning."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "503",
+      "enhancedCode": "5.5.1",
+      "reply": "EHLO/HELO first.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server must start with EHLO or HELO.",
+        "sv": "Servern måste börja med EHLO eller HELO."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "503",
+      "enhancedCode": "5.5.1",
+      "reply": "RCPT first.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server must give a recipient before it sends the email.",
+        "sv": "Servern måste ange en mottagare innan den skickar mejlet."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "503",
+      "enhancedCode": "5.5.1",
+      "reply": "No DATA after BDAT.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server sends DATA after BDAT.",
+        "sv": "Servern skickar DATA efter BDAT."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "503",
+      "enhancedCode": "5.5.1",
+      "reply": "An email transaction protocol command was issued out of sequence.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server sends a command out of order.",
+        "sv": "Servern skickar ett kommando i fel ordning."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "502",
+      "enhancedCode": "5.5.1",
+      "reply": "Unimplemented command.",
+      "kind": "server",
+      "meaning": {
+        "en": "Gmail does not support the command.",
+        "sv": "Gmail stöder inte kommandot."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "502",
+      "enhancedCode": "5.5.1",
+      "reply": "Unrecognized command.",
+      "kind": "server",
+      "meaning": {
+        "en": "Gmail does not recognise the command.",
+        "sv": "Gmail känner inte igen kommandot."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "502",
+      "enhancedCode": "5.5.1",
+      "reply": "Too many unrecognized commands, goodbye.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server has sent too many unknown commands, and Gmail closes the connection.",
+        "sv": "Servern har skickat för många okända kommandon, och Gmail stänger anslutningen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "555",
+      "enhancedCode": "5.5.2",
+      "reply": "Syntax error.",
+      "kind": "server",
+      "meaning": {
+        "en": "The command is written incorrectly.",
+        "sv": "Kommandot är felaktigt skrivet."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "555",
+      "enhancedCode": "5.5.2",
+      "reply": "Syntax error, goodbye.",
+      "kind": "server",
+      "meaning": {
+        "en": "The command is written incorrectly, and Gmail closes the connection.",
+        "sv": "Kommandot är felaktigt skrivet, och Gmail stänger anslutningen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "501",
+      "enhancedCode": "5.5.2",
+      "reply": "Syntax error, cannot decode response.",
+      "kind": "server",
+      "meaning": {
+        "en": "Gmail cannot make sense of what the server sent.",
+        "sv": "Gmail kan inte tolka det som servern skickade."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "523",
+      "enhancedCode": "5.7.10",
+      "reply": "SMTP protocol violation, no commands allowed to pipeline after STARTTLS.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server sends more commands in the same batch as STARTTLS.",
+        "sv": "Servern skickar fler kommandon i samma omgång som STARTTLS."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "501",
+      "enhancedCode": "5.7.11",
+      "reply": "Syntax error (no parameters allowed).",
+      "kind": "server",
+      "meaning": {
+        "en": "The command must not have any parameters.",
+        "sv": "Kommandot får inte ha några parametrar."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "503",
+      "enhancedCode": "5.7.0",
+      "reply": "No identity changes permitted.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server may not change its identity during the connection.",
+        "sv": "Servern får inte byta identitet under anslutningen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "554",
+      "enhancedCode": "5.7.0",
+      "reply": "Too many unauthenticated commands.",
+      "kind": "server",
+      "meaning": {
+        "en": "The server has sent too many commands without authenticating.",
+        "sv": "Servern har skickat för många kommandon utan att autentisera sig."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Microsoft 365",
+      "code": "550",
+      "enhancedCode": "5.1.20",
+      "reply": "Multiple From addresses are not allowed without Sender address",
+      "kind": "message",
+      "meaning": {
+        "en": "The From header has several addresses, but there is no Sender header.",
+        "sv": "Rubriken From har flera adresser, men rubriken Sender saknas."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.512",
+      "reply": "Access denied, message must be RFC 5322 section 3.6.2 compliant",
+      "kind": "message",
+      "meaning": {
+        "en": "The email lacks a valid address in From.",
+        "sv": "Mejlet saknar en giltig adress i From."
+      },
+      "fix": {
+        "en": "The address must be in angle brackets, as in `<info@example.com>`.",
+        "sv": "Adressen ska stå inom vinkelparenteser, som `<info@example.com>`."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.0.350",
+      "reply": "Requested action not taken: policy violation detected (AS345)",
+      "kind": "message",
+      "meaning": {
+        "en": "The email has an attachment inside another attachment.",
+        "sv": "Mejlet har en bilaga inuti en annan bilaga."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "Your message exceeded Google's message size limits.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email is larger than Gmail allows.",
+        "sv": "Mejlet är större än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "The number of attachments (…) exceeds Google's limit of … attachments.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email has more attachments than Gmail allows.",
+        "sv": "Mejlet har fler bilagor än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "The size of your message (… bytes) exceeded Google's message size limits of … bytes.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email is larger than Gmail allows.",
+        "sv": "Mejlet är större än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "Your message exceeded Google's message header size limits.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email's headers are larger or more numerous than Gmail allows.",
+        "sv": "Mejlets rubriker är större eller fler än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "The size of the … header value (… bytes) exceeds Google's limit of … bytes per individual header size.",
+      "kind": "message",
+      "meaning": {
+        "en": "The value of a header is longer than Gmail allows.",
+        "sv": "Värdet i en rubrik är längre än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "The size of one of the header values (… bytes) exceeds Google's limit of … bytes per individual header size.",
+      "kind": "message",
+      "meaning": {
+        "en": "The value of a header is longer than Gmail allows.",
+        "sv": "Värdet i en rubrik är längre än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "The size of a header name (… bytes) exceeds Google's header name limit of … bytes.",
+      "kind": "message",
+      "meaning": {
+        "en": "The name of a header is longer than Gmail allows.",
+        "sv": "Namnet på en rubrik är längre än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.3.4",
+      "reply": "Your message has a Subject: header that exceeds Google's message header size limits.",
+      "kind": "message",
+      "meaning": {
+        "en": "The subject line is longer than Gmail allows.",
+        "sv": "Ämnesraden är längre än Gmail tillåter."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "554",
+      "enhancedCode": "5.6.0",
+      "reply": "Email message is malformed. Not accepted.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email is malformed.",
+        "sv": "Mejlet är felaktigt uppbyggt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "Messages missing a valid address in the From: header, or having no From: header, are not accepted.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email has no From header, or no valid address in it.",
+        "sv": "Mejlet saknar rubriken From, eller har ingen giltig adress i den."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is not RFC 5322 compliant because the From: header is missing.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email has no From header.",
+        "sv": "Mejlet saknar rubriken From."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "Messages with multiple addresses in the From: header are not accepted.",
+      "kind": "message",
+      "meaning": {
+        "en": "The From header has several addresses.",
+        "sv": "Rubriken From har flera adresser."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is not RFC 5322 compliant because it has multiple From: headers.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email has the From header more than once.",
+        "sv": "Mejlet har rubriken From flera gånger."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is not RFC 5322 compliant because the From: header has a non-compliant domain name.",
+      "kind": "message",
+      "meaning": {
+        "en": "The domain in From is not a valid domain name.",
+        "sv": "Domänen i From är inte ett giltigt domännamn."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "Messages missing a valid Message-ID: header are not accepted.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email lacks a valid Message-ID.",
+        "sv": "Mejlet saknar ett giltigt Message-ID."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is not RFC 5322 compliant because it has duplicate headers.",
+      "kind": "message",
+      "meaning": {
+        "en": "The email has the same header twice.",
+        "sv": "Mejlet har samma rubrik två gånger."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is not RFC 5322 compliant. There are multiple … headers.",
+      "kind": "message",
+      "meaning": {
+        "en": "A header that may appear only once appears several times.",
+        "sv": "En rubrik som bara får finnas en gång finns flera gånger."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is not RFC 5322 compliant. There is a malformed … header.",
+      "kind": "message",
+      "meaning": {
+        "en": "A header is written incorrectly.",
+        "sv": "En rubrik är felaktigt skriven."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "Encoded-word syntax is not permitted in message header …",
+      "kind": "message",
+      "meaning": {
+        "en": "The header may not be encoded as an encoded-word.",
+        "sv": "Rubriken får inte vara kodad som encoded-word."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "The message contains a unicode character in a disallowed header.",
+      "kind": "message",
+      "meaning": {
+        "en": "A header contains a character that is not allowed there.",
+        "sv": "En rubrik innehåller ett tecken som inte får finnas där."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "552",
+      "enhancedCode": "5.7.0",
+      "reply": "This message was blocked because its content presents a potential security issue.",
+      "kind": "message",
+      "meaning": {
+        "en": "The content may be a security risk. The reply refers to Gmail's list of blocked file types.",
+        "sv": "Innehållet kan vara en säkerhetsrisk. Svaret hänvisar till Gmails lista över filtyper som blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "This message is suspicious due to the nature of the content or the links within.",
+      "kind": "message",
+      "meaning": {
+        "en": "The content or the links make the email suspicious, and it is blocked.",
+        "sv": "Innehållet eller länkarna gör mejlet misstänkt, och det blockeras."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "This message is likely unsolicited email.",
+      "kind": "message",
+      "meaning": {
+        "en": "Gmail judges the email to be unwanted, and blocks it.",
+        "sv": "Gmail bedömer att mejlet är oönskat och blockerar det."
+      },
+      "fix": {
+        "en": "Send only to recipients who want your emails.",
+        "sv": "Skicka bara till mottagare som vill ha dina mejl."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Yahoo",
+      "marker": "PH*",
+      "kind": "message",
+      "meaning": {
+        "en": "Yahoo does not accept the email for its content, such as viruses, phishing, ransomware, other malicious software or links to them.",
+        "sv": "Yahoo tar inte emot mejlet för dess innehåll, som virus, nätfiske, utpressningsprogram, annan skadlig kod eller länkar till sådant."
+      },
+      "fix": {
+        "en": "Remove the content or the link. Make sure that nobody else sends from your server.",
+        "sv": "Ta bort innehållet eller länken. Se till att ingen annan skickar från din server."
+      },
+      "source": "yahoo"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.1",
+      "reply": "Delivery not authorized",
+      "kind": "policy",
+      "meaning": {
+        "en": "The sender may not send to the recipient, for example to a group that accepts email only from its members. A rule at the recipient may also have stopped the email.",
+        "sv": "Avsändaren får inte skicka till mottagaren, till exempel till en grupp som bara tar emot mejl från sina medlemmar. En regel hos mottagaren kan också ha stoppat mejlet."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.12",
+      "reply": "Sender was not authenticated by organization",
+      "kind": "policy",
+      "meaning": {
+        "en": "The recipient accepts email only from its own organisation.",
+        "sv": "Mottagaren tar bara emot mejl från den egna organisationen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.124",
+      "reply": "Sender not in allowed-senders list",
+      "kind": "policy",
+      "meaning": {
+        "en": "The sender is not among those who may send to the group.",
+        "sv": "Avsändaren finns inte bland dem som får skicka till gruppen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.133",
+      "reply": "Sender not authenticated for group",
+      "kind": "policy",
+      "meaning": {
+        "en": "The group accepts email only from its own organisation.",
+        "sv": "Gruppen tar bara emot mejl från den egna organisationen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.134",
+      "reply": "Sender was not authenticated for mailbox",
+      "kind": "policy",
+      "meaning": {
+        "en": "The mailbox accepts email only from its own organisation.",
+        "sv": "Brevlådan tar bara emot mejl från den egna organisationen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.13",
+      "reply": "Sender was not authenticated for public folder",
+      "kind": "policy",
+      "meaning": {
+        "en": "The public folder accepts email only from its own organisation.",
+        "sv": "Den offentliga mappen tar bara emot mejl från den egna organisationen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.135",
+      "reply": "Sender was not authenticated for public folder",
+      "kind": "policy",
+      "meaning": {
+        "en": "The public folder accepts email only from its own organisation.",
+        "sv": "Den offentliga mappen tar bara emot mejl från den egna organisationen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.136",
+      "reply": "Sender was not authenticated",
+      "kind": "policy",
+      "meaning": {
+        "en": "The recipient accepts email only from its own organisation.",
+        "sv": "Mottagaren tar bara emot mejl från den egna organisationen."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.0.350",
+      "reply": "Generic error",
+      "kind": "policy",
+      "meaning": {
+        "en": "A general failure at the recipient's organisation, with many possible causes.",
+        "sv": "Ett allmänt fel hos mottagarens organisation, som kan ha många olika orsaker."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.4.1",
+      "reply": "Relay Access Denied",
+      "kind": "policy",
+      "meaning": {
+        "en": "The server that replies does not accept email for the recipient's domain. The domain's MX or DNS is set up wrongly.",
+        "sv": "Servern som svarar tar inte emot e-post för mottagarens domän. Domänens MX eller DNS är fel inställd."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.7.1",
+      "reply": "Unable to relay",
+      "kind": "policy",
+      "meaning": {
+        "en": "The server that replies is not the email's final destination, and does not pass it on. The domain's MX may point to the wrong place.",
+        "sv": "Servern som svarar är inte mejlets slutmål och skickar det inte vidare. Domänens MX kan peka fel."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Microsoft 365",
+      "enhancedCode": "5.4.14",
+      "reply": "Routing loop detected",
+      "kind": "policy",
+      "meaning": {
+        "en": "The email goes round in a loop between servers, because of a setup error.",
+        "sv": "Mejlet går runt i en slinga mellan servrar, på grund av ett fel i inställningarna."
+      },
+      "source": "microsoft-365"
+    },
+    {
+      "provider": "Gmail",
+      "code": "550",
+      "enhancedCode": "5.7.1",
+      "reply": "The user or domain that you are sending to (or from) has a policy that prohibits the email that you sent.",
+      "kind": "policy",
+      "meaning": {
+        "en": "A rule at the recipient, or at the sender's domain, stops the email.",
+        "sv": "En regel hos mottagaren, eller hos avsändarens domän, stoppar mejlet."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "IP not in whitelist for RCPT domain, closing connection.",
+      "kind": "policy",
+      "meaning": {
+        "en": "The recipient's domain accepts email only from IP addresses that it has approved.",
+        "sv": "Mottagarens domän tar bara emot mejl från IP-adresser som den har godkänt."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "554",
+      "enhancedCode": "5.4.6",
+      "reply": "Message exceeded 50 hops, this may show a mail loop.",
+      "kind": "policy",
+      "meaning": {
+        "en": "The email has passed through more than 50 servers, probably in a loop.",
+        "sv": "Mejlet har gått genom fler än 50 servrar, troligen i en slinga."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.3.0",
+      "reply": "Email server has temporarily rejected this message.",
+      "kind": "temporary",
+      "meaning": {
+        "en": "Gmail's server does not accept the email for now.",
+        "sv": "Gmails server tar inte emot mejlet just nu."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.3.0",
+      "reply": "Temporary System Problem. Try again later.",
+      "kind": "temporary",
+      "meaning": {
+        "en": "Gmail has a temporary problem.",
+        "sv": "Gmail har ett tillfälligt fel."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.4.5",
+      "reply": "Server busy, try again later.",
+      "kind": "temporary",
+      "meaning": {
+        "en": "Gmail's server is busy.",
+        "sv": "Gmails server är upptagen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "451",
+      "enhancedCode": "4.4.2",
+      "reply": "Timeout - closing connection.",
+      "kind": "temporary",
+      "meaning": {
+        "en": "The connection took too long, and Gmail closes it.",
+        "sv": "Anslutningen tog för lång tid, och Gmail stänger den."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "Connection expired, try reconnecting.",
+      "kind": "temporary",
+      "meaning": {
+        "en": "The connection has expired.",
+        "sv": "Anslutningen har gått ut."
+      },
+      "fix": {
+        "en": "Connect again.",
+        "sv": "Anslut igen."
+      },
+      "source": "gmail"
+    },
+    {
+      "provider": "Gmail",
+      "code": "421",
+      "enhancedCode": "4.7.0",
+      "reply": "Try again later, closing connection.",
+      "kind": "temporary",
+      "meaning": {
+        "en": "Gmail closes the connection.",
+        "sv": "Gmail stänger anslutningen."
+      },
+      "fix": {
+        "en": "Try again later.",
+        "sv": "Försök igen senare."
+      },
+      "source": "gmail"
+    }
+  ]
+}

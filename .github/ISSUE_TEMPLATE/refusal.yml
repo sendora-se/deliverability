@@ -1,0 +1,40 @@
+name: A refusal that smtp-refusals lacks
+description: A provider's reply that the data does not have, or explains wrongly.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Everything you write here is public at once, and copies of it stay public after the issue is deleted. A reply often names the recipient or the sender. Write `…` in place of each address, domain, IP address, number and id.
+
+        Report only a provider where anyone can get a mailbox. A reply from a company's own server could show whom you wrote to. Write in English or Swedish.
+  - type: input
+    id: provider
+    attributes:
+      label: The provider
+      description: Who sent the reply.
+      placeholder: Gmail
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: The code
+      description: The SMTP code and the enhanced code, or the one that you have.
+      placeholder: 550 5.7.26
+    validations:
+      required: true
+  - type: textarea
+    id: reply
+    attributes:
+      label: The reply
+      description: Its text, with `…` for each address, domain, IP address, number and id.
+      placeholder: Unauthenticated email from … is not accepted due to domain's DMARC policy.
+    validations:
+      required: true
+  - type: checkboxes
+    id: nothing-private
+    attributes:
+      label: Nothing private
+      options:
+        - label: This issue holds no address, no domain, no IP address, no id and nothing from the email itself.
+          required: true
