@@ -1,6 +1,6 @@
 {
   "name": "smtp-refusals",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "What it means when Gmail, Microsoft 365, Outlook.com or Yahoo refuses an email, and what to do about it, in English and Swedish",
   "keywords": [
     "bounce",

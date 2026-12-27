@@ -1,0 +1,50 @@
+{
+  "name": "email-header-reader",
+  "version": "1.1.0",
+  "description": "Reads an email's headers: each hop's delay, the SPF, DKIM, DMARC and spam verdicts, and Microsoft's own fields. It keeps what the receiving server wrote apart from what the sender may have written",
+  "keywords": [
+    "authentication-results",
+    "deliverability",
+    "dkim",
+    "dmarc",
+    "email",
+    "email-headers",
+    "received",
+    "spf"
+  ],
+  "homepage": "https://github.com/sendora-se/deliverability#readme",
+  "bugs": "https://github.com/sendora-se/deliverability/issues",
+  "license": "MIT",
+  "author": "Sendora (https://sendora.se)",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "./package.json": "./package.json"
+    }
+  },
+  "files": [
+    "dist",
+    "src"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc -p tsconfig.build.json",
+    "prepack": "pnpm build"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.4",
+    "typescript": "~7.0.2",
+    "vitest": "^4.1.11"
+  }
+}

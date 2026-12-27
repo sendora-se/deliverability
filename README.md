@@ -5,9 +5,10 @@ whichever service sends your email.
 
 Made by [Sendora](https://sendora.se).
 
-| Package                          | What it does                                                                                                 |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| [`smtp-refusals`](smtp-refusals) | Says what it means when Gmail, Microsoft 365, Outlook.com or Yahoo refuses an email, and what to do about it |
+| Package                                      | What it does                                                                                                             |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| [`smtp-refusals`](smtp-refusals)             | Says what it means when Gmail, Microsoft 365, Outlook.com or Yahoo refuses an email, and what to do about it             |
+| [`email-header-reader`](email-header-reader) | Reads an email's headers: how long each server took, and what the receiving server found about SPF, DKIM, DMARC and spam |
 
 Each package is on npm, and its folder here has its README.
 
@@ -15,8 +16,9 @@ Each package is on npm, and its folder here has its README.
 
 [Open an issue](https://github.com/sendora-se/deliverability/issues/new/choose)
 if something does not work, or if a provider sends a refusal that
-`smtp-refusals` lacks. Everything in an issue is public at once. So write
-`…` for each address, domain, IP address, number and id.
+`smtp-refusals` lacks. Everything in an issue is public at once. So never
+paste a real email's headers, and write `…` for each address, domain, IP
+address, number and id.
 
 Report a vulnerability by mail instead, as [SECURITY.md](SECURITY.md) says.
 
